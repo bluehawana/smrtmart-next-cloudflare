@@ -1,0 +1,32 @@
+name = "smrtmart-auth"
+main = "src/index.ts"
+compatibility_date = "2026-01-30"
+compatibility_flags = ["nodejs_compat"]
+
+# Routes
+routes = ["auth.smrtmart.com/*"]
+
+# D1 Database for auth data
+[[d1_databases]]
+binding = "DB"
+database_name = "smrtmart-auth-db"
+database_id = "08c3739c-77f0-41ba-a0fe-747bc902a704"
+migrations_dir = "./migrations"
+
+# Environment variables exposed to the worker
+[vars]
+NODE_ENV = "production"
+APP_NAME = "SmrtMart"
+AUTH_BASE_URL = "https://auth.smrtmart.com"
+
+# Deploy secrets via Cloudflare dashboard or wrangler:
+# wrangler secret put BETTER_AUTH_SECRET
+# wrangler secret put AUTH_BASE_URL
+# wrangler secret put TRUSTED_ORIGINS
+# wrangler secret put COOKIE_DOMAIN
+# wrangler secret put GOOGLE_CLIENT_ID
+# wrangler secret put GOOGLE_CLIENT_SECRET
+# wrangler secret put GITHUB_CLIENT_ID
+# wrangler secret put GITHUB_CLIENT_SECRET
+# wrangler secret put MAILJET_API_KEY
+# wrangler secret put MAILJET_SECRET_KEY
