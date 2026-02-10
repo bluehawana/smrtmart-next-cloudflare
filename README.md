@@ -76,15 +76,35 @@ A professional, full-featured e-commerce platform built with Next.js 15 and depl
 
 ```
 smartmart/
-├── smartmart-frontend-next/    # Next.js frontend application
+├── smartmart-frontend-next/    # Next.js frontend (Cloudflare Pages)
+│   ├── src/
+│   │   ├── app/               # Next.js App Router pages
+│   │   ├── components/        # React components
+│   │   ├── lib/               # Utilities and helpers
+│   │   └── styles/            # Global styles
+│   ├── public/                # Static assets
+│   └── wrangler.toml          # Cloudflare Pages config
+│
 ├── smrtmart-api-worker/        # Cloudflare Workers API
+│   ├── src/
+│   │   ├── routes/            # API route handlers
+│   │   ├── lib/               # Utilities
+│   │   └── types/             # TypeScript types
+│   ├── migrations/            # D1 database migrations
+│   └── wrangler.toml          # Workers config
+│
 ├── smrtmart-auth-worker/       # Authentication worker
+│   ├── src/                   # Auth service code
+│   ├── migrations/            # Auth database migrations
+│   └── wrangler.toml          # Workers config
+│
 ├── docs/                       # Documentation
 │   ├── deployment/            # Deployment guides
 │   ├── development/           # Development guides
 │   ├── features/              # Feature documentation
 │   ├── architecture/          # Architecture docs
 │   └── guides/                # How-to guides
+│
 └── scripts/                    # Utility scripts
     ├── migration/             # Data migration scripts
     ├── deployment/            # Deployment scripts
