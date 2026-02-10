@@ -1,0 +1,15 @@
+name = "smrtmart-api"
+main = "src/index.ts"
+compatibility_date = "2024-12-18"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+ENV = "production"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "smrtmart-api"
+database_id = "f33be33c-c82a-4544-9d89-4a5e740d2aef"
+
+[dev]
+port = 8787
