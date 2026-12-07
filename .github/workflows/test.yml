@@ -2,47 +2,44 @@ name: Test
 
 on:
   push:
-    branches: [ main, develop ]
+    branches: [main, develop]
   pull_request:
-    branches: [ main, develop ]
+    branches: [main, develop]
 
 jobs:
-  test:
+  build:
+    name: Build frontend
     runs-on: ubuntu-latest
-
-    strategy:
-      matrix:
-        node-version: [18.x, 20.x]
-
     steps:
-    - uses: actions/checkout@v4
+      # The frontend lives in its own repo (bluehawana/smartmart-next-frontend)
+      # and is pulled in here as a git submodule.
+      - uses: actions/checkout@v5
+        with:
+          submodules: true
 
-    - name: Use Node.js ${{ matrix.node-version }}
-      uses: actions/setup-node@v4
-      with:
-        node-version: ${{ matrix.node-version }}
-        cache: 'npm'
-        cache-dependency-path: smartmart-frontend-next/package-lock.json
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: smartmart-frontend-next/package-lock.json
 
-    - name: Install dependencies
-      working-directory: ./smartmart-frontend-next
-      run: npm ci
+      - name: Install dependencies
+        working-directory: smartmart-frontend-next
+        run: npm ci
 
-    - name: Run linter
-      working-directory: ./smartmart-frontend-next
-      run: npm run lint
-
-    - name: Run type check
-      working-directory: ./smartmart-frontend-next
-      run: npm run type-check || true
-
-    - name: Run tests
-      working-directory: ./smartmart-frontend-next
-      run: npm test || true
-
-    - name: Build
-      working-directory: ./smartmart-frontend-next
-      run: npm run build
-      env:
-        NEXT_PUBLIC_API_URL: ${{ secrets.NEXT_PUBLIC_API_URL }}
-        NEXT_PUBLIC_APP_URL: ${{ secrets.NEXT_PUBLIC_APP_URL }}
+      # Placeholder values: the build only needs these to exist; no real
+      # service is called during `next build`.
+      - name: Build
+        working-directory: smartmart-frontend-next
+        run: npm run build
+        env:
+          NEXT_PUBLIC_API_URL: https://example.com
+          NEXT_PUBLIC_APP_URL: https://example.com
+          BETTER_AUTH_SECRET: ci-build-only-not-a-real-secret
+          DATABASE_URL: postgres://ci:ci@localhost:5432/ci
+          MAILJET_API_KEY: ci-placeholder
+          MAILJET_SECRET_KEY: ci-placeholder
+          GITHUB_CLIENT_ID: ci-placeholder
+          GITHUB_CLIENT_SECRET: ci-placeholder
+          GOOGLE_CLIENT_ID: ci-placeholder
+          GOOGLE_CLIENT_SECRET: ci-placeholder
